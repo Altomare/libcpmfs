@@ -278,10 +278,13 @@ enum cpm_fs_status cpm_fs_write(struct cpm_fs *fs,
 		}
 
 		/* Update record count to indicate file size */
-		uint32_t bytes_in_extent =
-			(file->offset + file->block * fs->attr.block_size) %
-			0x4000;
-		entry->rc = (uint8_t)((bytes_in_extent + 127) / 128);
+		uint32_t ext_size =
+			file->offset + file->block * fs->attr.block_size;
+		if (ext_size)
+			entry->rc =
+				(uint8_t)(((ext_size - 1) % 0x4000) / 128 + 1);
+		else
+			entry->rc = 0;
 
 		/* Done? */
 		if (*out_written >= count)
@@ -307,7 +310,7 @@ enum cpm_fs_status cpm_fs_write(struct cpm_fs *fs,
 
 			/* Update number when starting a new logical extent  */
 			if (file->block != 0 &&
-			    file->block % (0x4000 / fs->attr.block_size) == 1)
+			    file->block % (0x4000 / fs->attr.block_size) == 0)
 				set_extent_nb(entry, extent_nb(entry) + 1);
 
 			/* Allocate new block */
