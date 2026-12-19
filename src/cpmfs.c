@@ -332,7 +332,6 @@ cpm_fs_unlink(struct cpm_fs *fs, const char *filename, int user)
 {
 	int32_t entry_idx;
 	uint8_t header[13];
-	int ret;
 
 	if (!fs || !filename)
 		return CPM_ERR_INVALID_ARG;
@@ -563,7 +562,7 @@ static void invert_superblock_endianness(struct cpm_fs *fs)
 /* Store superblock and parse directory entries */
 static int read_superblock(struct cpm_fs *fs)
 {
-	int i = 0, j = 0;
+	uint32_t i = 0, j = 0;
 	uint32_t c, h, s;
 	struct cpm_superblock *sb = &fs->superblock;
 	uint32_t entries_c = fs->attr.sector_size / sizeof(cpm_entry);

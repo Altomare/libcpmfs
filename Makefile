@@ -7,6 +7,8 @@ DYN_LIB := $(BUILD_DIR)/libcpmfs.so
 
 SRC := src/cpmfs.c src/cpmfs_utils.c src/cpmfs_check.c src/cpmfs_tools.c
 
+CFLAGS := -Wall -Wextra
+
 OBJECTS := $(patsubst src/%.c,$(OBJ_DIR)/%.o,$(SRC))
 
 all: libcpmfs
@@ -23,7 +25,7 @@ $(DYN_LIB): $(OBJECTS)
 
 $(OBJ_DIR)/%.o: src/%.c | $(OBJ_DIR)
 	@echo "CC" $^
-	@$(CC) -c $^ -o $@ -I include/
+	@$(CC) -c $^ -o $@ -I include/ $(CFLAGS)
 
 $(OBJ_DIR): | $(BUILD_DIR)
 	mkdir $@

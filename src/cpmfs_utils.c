@@ -184,7 +184,7 @@ int32_t find_file(struct cpm_fs *fs, const char *pathname, int user)
 
 		/* Extension */
 		ext_len = strlen(dot + 1);
-		if (ext_len < 0 || ext_len > 3)
+		if (ext_len > 3)
 			return -1;
 		memcpy(input_ext, dot + 1, ext_len);
 	} else {
